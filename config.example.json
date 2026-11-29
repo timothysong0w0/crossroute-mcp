@@ -1,0 +1,46 @@
+{
+  "safety": {
+    "mode": "block"
+  },
+  "reasoning_budget_map": {
+    "low": 2048,
+    "medium": 8192,
+    "high": 16000,
+    "xhigh": 32000,
+    "max": 64000
+  },
+  "routes": [
+    {
+      "name": "provider-a",
+      "protocol": "openai",
+      "base_url": "https://provider-a.example/v1",
+      "api_key_env": "PROVIDER_A_API_KEY",
+      "api_key_env_fallbacks": ["PROVIDER_A_API_KEY_BACKUP"],
+      "default_model": "example-model",
+      "default_reasoning_level": "medium",
+      "openai_api_style": "chat_completions",
+      "default_max_tokens": 8192,
+      "model_fallbacks": ["example-model-mini"]
+    },
+    {
+      "name": "provider-b",
+      "protocol": "anthropic",
+      "base_url": "https://provider-b.example",
+      "api_key_env": "PROVIDER_B_API_KEY",
+      "default_model": "example-model",
+      "default_reasoning_level": "low",
+      "anthropic_thinking_mode": "adaptive",
+      "default_max_tokens": 8192
+    }
+  ],
+  "cross_route_fallbacks": [
+    {
+      "id": "example-model-failover",
+      "match_models": ["example-model"],
+      "route_chain": [
+        { "route": "provider-a", "model": "example-model" },
+        { "route": "provider-b", "model": "example-model" }
+      ]
+    }
+  ]
+}
